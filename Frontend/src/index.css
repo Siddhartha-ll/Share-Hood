@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  /* Soft mint and teal keep the original landing-page feel, with a subtle
+     blue-green accent inspired by the Share-Hood prototype. */
+  --color-brand-50: #f0fbf8;
+  --color-brand-100: #d5f4e9;
+  --color-brand-500: #159b83;
+  --color-brand-600: #0d8a75;
+  --color-brand-700: #116b60;
+  --color-brand-900: #123f3b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
