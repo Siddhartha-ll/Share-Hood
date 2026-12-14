@@ -7,13 +7,17 @@ import Register from "./pages/Register";
 import { api } from "./api/Client";
 import { useEffect } from "react";
 import Dashboard from "./pages/Dashboard";
+import ListingForm from "./pages/ListingForm";
+import MyListings from "./pages/MyListings";
 import Terms from "./pages/Terms";
 import GuestRoute from "./routes/GuestRoute";
 import ProtectedRoute from "./routes/ProtectedRoute";
+
 export default function App() {
   useEffect(() => {
-    api("/health").then(console.log).catch(console.error);
+    api("/health").catch(console.error);
   }, []);
+
   return (
     <Routes>
       <Route element={<Layout />}>
@@ -24,9 +28,14 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
         </Route>
+
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/listings/new" element={<ListingForm />} />
+          <Route path="/listings/:id/edit" element={<ListingForm />} />
+          <Route path="/my-listings" element={<MyListings />} />
         </Route>
+
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
