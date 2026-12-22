@@ -1,6 +1,3 @@
-// Small helper functions used by the listing pages.
-// These use the same JavaScript concepts practised in WebDev classwork:
-// functions, if/else conditions, switch statements, arrays and callbacks.
 
 export const getListingTypeLabel = (type) => {
   switch (type) {
