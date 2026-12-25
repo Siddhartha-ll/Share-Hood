@@ -1,5 +1,7 @@
+
 import Home from "./pages/Home";
 import Layout from "./components/layout/Layout";
+import DashboardLayout from "./components/layout/DashboardLayout";
 import { Routes, Route } from "react-router-dom";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
@@ -20,6 +22,7 @@ export default function App() {
 
   return (
     <Routes>
+      {/* Public pages */}
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/terms" element={<Terms />} />
@@ -28,16 +31,19 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
         </Route>
+      </Route>
 
-        <Route element={<ProtectedRoute />}>
+      {/* Protected dashboard pages */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/listings/new" element={<ListingForm />} />
           <Route path="/listings/:id/edit" element={<ListingForm />} />
           <Route path="/my-listings" element={<MyListings />} />
         </Route>
-
-        <Route path="*" element={<NotFound />} />
       </Route>
+
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
