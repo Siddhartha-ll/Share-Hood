@@ -1,14 +1,43 @@
+
 import { Link } from "react-router-dom";
 import Container from "./Container";
-const year = new Date().getFullYear();
+
 export default function Footer() {
   return (
-    <footer id="contact" className="border-t border-slate-200 bg-slate-50 py-8">
-      <Container className="flex flex-col items-center gap-3 text-center text-sm text-slate-600 sm:flex-row sm:justify-between sm:text-left">
-        <p>Share Hood, a Community Sharing Platform</p>
-        <div className="flex items-center gap-4">
-          <Link to="/terms" className="font-medium text-brand-700 hover:text-brand-900">Terms and Conditions</Link>
-          <p>&copy; {year} All rights reserved</p>
+    <footer className="bg-[#111827] py-10 text-white">
+      <Container>
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+          <div>
+            <Link to="/" className="text-xl font-bold">
+              Share Hood
+            </Link>
+
+            <p className="mt-2 text-sm text-gray-400">
+              Sharing resources. Building communities.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-6 text-sm text-gray-300">
+            <Link to="/" className="transition hover:text-white">
+              Home
+            </Link>
+
+            <a href="#features" className="transition hover:text-white">
+              Features
+            </a>
+
+            <a href="#how" className="transition hover:text-white">
+              How it works
+            </a>
+
+            <Link to="/terms" className="transition hover:text-white">
+              Terms and Conditions
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-8 border-t border-gray-700 pt-6 text-sm text-gray-400">
+          © {new Date().getFullYear()} Share Hood. All rights reserved.
         </div>
       </Container>
     </footer>
