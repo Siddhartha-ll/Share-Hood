@@ -10,6 +10,7 @@ import { initDb } from "./src/config/initDb.js";
 import authRoutes from "./src/routes/authRoutes.js";
 import studentRoutes from "./src/routes/studentRoutes.js";
 import listingRoutes from "./src/routes/listingRoutes.js";
+import communityRoutes from "./src/routes/communityRoutes.js";
 
 const app = express();
 
@@ -30,6 +31,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/students", studentRoutes);
 app.use("/api/listings", listingRoutes);
+app.use("/api/community", communityRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
