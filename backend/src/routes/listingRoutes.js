@@ -1,5 +1,8 @@
+
 import { Router } from "express";
 import { protect } from "../middleware/authMiddleware.js";
+import listingUpload from "../middleware/listingUpload.js";
+
 import {
   listListings,
   listMyListings,
@@ -11,15 +14,32 @@ import {
 
 const router = Router();
 
-// Browsing and viewing listings
+// Browse all listings
 router.get("/", listListings);
+
+// Get the logged-in user's listings
 router.get("/mine", protect, listMyListings);
+
+// View an individual listing
 router.get("/:id", getListing);
 
-// Creating, updating and deleting require a logged-in account.
-// The controller checks ownership; admins may manage any listing.
-router.post("/", protect, addListing);
-router.put("/:id", protect, editListing);
+// Create a listing with an optional image
+router.post(
+  "/",
+  protect,
+  listingUpload.single("image"),
+  addListing
+);
+
+// Update a listing and optionally replace or remove its image
+router.put(
+  "/:id",
+  protect,
+  listingUpload.single("image"),
+  editListing
+);
+
+// Delete a listing
 router.delete("/:id", protect, removeListing);
 
 export default router;
