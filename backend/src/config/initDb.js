@@ -5,46 +5,35 @@ import { createCommunityTables } from "../models/communityModel.js";
 import bcrypt from "bcryptjs";
 import pool from "./db.js";
 
-const ADMIN_LOGIN_ID = "admin";
-const ADMIN_EMAIL = "admin@gmail.com";
-const ADMIN_PASSWORD = "admin123";
-
 export async function initDb() {
   await ensureDatabase();
   await testConnection();
-
   await createUsersTable();
   await createListingsTable();
   await createCommunityTables();
-
   await ensureConfiguredAdmin();
 }
 
+
 async function ensureConfiguredAdmin() {
-  const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 10);
-
-  const existing = await pool.query(
-    "SELECT id FROM users WHERE email = $1",
-    [ADMIN_EMAIL]
-  );
-
-  if (existing.rows.length > 0) {
+  const loginId = process.env.ADMIN_LOGIN_ID;
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!loginId || !email || !password) return;
+  if (password.length < 8) {
+    throw new Error("ADMIN_PASSWORD must contain at least 8 characters");
+  }
+  const passwordHash = await bcrypt.hash(password, 10);
+  const existing = await pool.query("SELECT id FROM users WHERE email = $1", [email]);
+  if (existing.rows.length) {
     await pool.query(
-      `UPDATE users
-       SET role = 'admin', password_hash = $1
-       WHERE email = $2`,
-      [passwordHash, ADMIN_EMAIL]
+      "UPDATE users SET role = 'admin', password_hash = $1 WHERE email = $2",
+      [passwordHash, email],
     );
-
-    console.log("Admin account configured successfully.");
     return;
   }
-
   await pool.query(
-    `INSERT INTO users (name, email, password_hash, role)
-     VALUES ($1, $2, $3, 'admin')`,
-    ["Share Hood Admin", ADMIN_EMAIL, passwordHash]
+    "INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, 'admin')",
+    ["Share Hood Admin", email, passwordHash],
   );
-
-  console.log("Default admin account created successfully.");
 }
