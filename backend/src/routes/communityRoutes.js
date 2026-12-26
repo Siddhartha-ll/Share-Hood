@@ -1,12 +1,9 @@
 import { Router } from "express";
 import { protect } from "../middleware/authMiddleware.js";
-import {
-  listFavorites, saveFavorite, deleteFavorite,
-  sendRequest, listRequests, respondToRequest,
-} from "../controllers/communityController.js";
-
+import { requireAvatar } from "../middleware/requireAvatar.js";
+import { listFavorites, saveFavorite, deleteFavorite, sendRequest, listRequests, respondToRequest } from "../controllers/communityController.js";
 const router = Router();
-router.use(protect);
+router.use(protect, requireAvatar);
 router.get("/favorites", listFavorites);
 router.post("/favorites/:listingId", saveFavorite);
 router.delete("/favorites/:listingId", deleteFavorite);
