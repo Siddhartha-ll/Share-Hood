@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-labelledby="title desc">
+  <title id="title">Neighbours sharing useful things</title>
+  <desc id="desc">A simple illustration of two neighbours exchanging a toolbox in front of their homes.</desc>
+  <rect x="34" y="34" width="652" height="492" rx="36" fill="#EAF5F0"/>
+  <circle cx="574" cy="130" r="54" fill="#D1E8DE"/>
+  <path d="M95 282 220 176l126 106v177H95z" fill="#fff" stroke="#B8D6C9" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m188 203 32-27 32 27" fill="none" stroke="#2D6A57" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="324" width="68" height="135" rx="8" fill="#D9EAE2"/>
+  <rect x="244" y="320" width="54" height="60" rx="8" fill="#EAF5F0" stroke="#B8D6C9" stroke-width="6"/>
+  <path d="M390 282 506 184l116 98v177H390z" fill="#F8FCFA" stroke="#B8D6C9" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="450" y="325" width="62" height="134" rx="8" fill="#D9EAE2"/>
+  <rect x="535" y="320" width="54" height="60" rx="8" fill="#EAF5F0" stroke="#B8D6C9" stroke-width="6"/>
+  <path d="M322 445c-8-52-3-103 23-139 13-18 30-28 47-24 19 5 25 27 15 48l-20 42 44 28c17 11 22 33 12 50l-8 13H322z" fill="#D7A27B"/>
+  <path d="M340 447c-7-38 0-78 17-107 8-14 23-21 37-17 14 5 18 22 11 38l-17 34 42 28c15 10 19 28 10 44l-7 13H340z" fill="#2D6A57"/>
+  <circle cx="368" cy="250" r="34" fill="#C88760"/>
+  <path d="M335 246c4-35 25-52 51-44 17 5 26 19 25 36-15-10-30-14-47-10-10 3-19 9-29 18z" fill="#283B35"/>
+  <path d="M422 445c-5-47 2-92 26-125 13-18 31-26 47-20 17 7 20 28 8 48l-22 35 42 27c17 11 21 32 11 48l-7 12H422z" fill="#E2B28D"/>
+  <path d="M439 447c-3-34 5-72 22-99 10-15 25-20 38-14 13 7 14 23 5 38l-18 29 40 27c14 9 18 27 10 42l-6 12h-91z" fill="#547E9A"/>
+  <circle cx="469" cy="255" r="33" fill="#E0AA83"/>
+  <path d="M437 251c2-29 21-47 44-43 18 3 29 18 27 36-13-9-29-12-43-8-11 3-19 8-28 15z" fill="#45352E"/>
+  <path d="M372 351c20-16 43-18 64-4l32 21-16 29-42-17-27 20-20-26z" fill="#C88760"/>
+  <rect x="370" y="347" width="112" height="72" rx="12" fill="#D99B3D" stroke="#A86B1D" stroke-width="7"/>
+  <path d="M396 347v-15c0-13 10-23 23-23h14c13 0 23 10 23 23v15" fill="none" stroke="#A86B1D" stroke-width="8" stroke-linecap="round"/>
+  <path d="M410 380h32" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M77 480h570" stroke="#B8D6C9" stroke-width="8" stroke-linecap="round"/>
+  <path d="M80 460c14-27 33-38 54-32 15 4 24 18 24 34" fill="#83A98F"/>
+  <path d="M568 458c13-31 34-43 55-35 15 6 22 20 20 36" fill="#83A98F"/>
+</svg>
